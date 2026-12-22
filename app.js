@@ -2,7 +2,7 @@
   "use strict";
 
   const MAP_SHEETS = [
-    { id: "1.1", day: 1, file: "assets/maps/page_01.jpg", kmRange: "0.0 – 2.35 km", coords: "41.340°N – 41.346°N, 28.407°E – 28.416°E", desc: "Başlangıç pini (Çiftlikköy), köy içi dönüş ve kuzey çıkış. Enes (0–2 km) tamamı + Ege (2–4 km) başlangıcı." },
+    { id: "1.1", day: 1, file: "https://i.imgur.com/MowpSd0.jpeg", kmRange: "0.0 – 2.35 km", coords: "41.340°N – 41.346°N, 28.407°E – 28.416°E", desc: "Başlangıç pini (Çiftlikköy), köy içi dönüş ve kuzey çıkış. Enes (0–2 km) tamamı + Ege (2–4 km) başlangıcı." },
     { id: "1.2", day: 1, file: "assets/maps/page_02.jpg", kmRange: "2.35 – 3.73 km", coords: "41.343°N – 41.352°N, 28.395°E – 28.407°E", desc: "Tarla ve orman sınırı boyunca kuzeybatıya çıkış. Ege (2–4 km)." },
     { id: "1.3", day: 1, file: "assets/maps/page_03.jpg", kmRange: "3.73 – 4.87 km", coords: "41.352°N – 41.361°N, 28.392°E – 28.404°E", desc: "Açık tarım arazileri ve köy yolları geçişi. Ege (2–4 km) sonu + Neslihan (4–6 km) başlangıcı." },
     { id: "1.4", day: 1, file: "assets/maps/page_04.jpg", kmRange: "4.87 – 6.15 km", coords: "41.361°N – 41.367°N, 28.398°E – 28.410°E", desc: "Asfalt yol kesişimi sonrası vadi hattı boyunca doğuya ilerleyiş. Neslihan (4–6 km) sonu + Şevval (6–8 km) başlangıcı." },
