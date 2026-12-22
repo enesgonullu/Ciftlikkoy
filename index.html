@@ -1,1 +1,169 @@
-...
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amaçlı Aktivite Raporu — Çatalca, Çiftlikköy (24 km)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-eyebrow">Uluslararası Gençlik Ödülü • Gümüş Kategori</div>
+      <h1>Amaçlı Aktivite Raporu<br>Çatalca, Çiftlikköy</h1>
+      <p class="hero-sub">
+        2 gece 3 gün süren, her gün 8 km olmak üzere toplam 24 km’lik doğa yürüyüşümüz boyunca her 2 km’de görev değişimi yapılarak çevresel gözlemler fotoğraflanmış, rakım ve basınç ölçümleri kaydedilmiştir.
+      </p>
+      <div class="hero-stats">
+        <div class="stat-card">
+          <div class="stat-val">24 km</div>
+          <div class="stat-lbl">Toplam Mesafe</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">2 Gece / 3 Gün</div>
+          <div class="stat-lbl">Kamp Süresi</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">6 Katılımcı</div>
+          <div class="stat-lbl">12 Ölçüm Noktası</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="statPhotos">67</div>
+          <div class="stat-lbl">Çevre Fotoğrafı</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">17</div>
+          <div class="stat-lbl">Uydu Rota Haritası</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">70 m</div>
+          <div class="stat-lbl">Rakım Kalibrasyonu</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="sticky-nav" aria-label="Bölüm gezintisi">
+    <div class="nav-inner">
+      <div class="nav-links">
+        <a class="nav-link active" href="#genel-bakis">Genel Bakış</a>
+        <a class="nav-link" href="#gun-1">1. Gün</a>
+        <a class="nav-link" href="#gun-2">2. Gün</a>
+        <a class="nav-link" href="#gun-3">3. Gün</a>
+        <a class="nav-link" href="#haritalar">Haritalar</a>
+        <a class="nav-link" href="#ozet-tablo">Özet Tablo</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- GENEL BAKIŞ & GRAFİKLER -->
+    <section id="genel-bakis">
+      <div class="section-header">
+        <div>
+          <h2>Rota Özeti, Rakım &amp; Basınç Profilleri</h2>
+          <p>Ölçülen verilere göre 24 km boyunca kaydedilen 12 ölçüm noktası.</p>
+        </div>
+      </div>
+
+      <div class="charts-grid">
+        <div class="card">
+          <h3 class="card-title">
+            <span>Rakım Profili (m)</span>
+            <span style="font-size:0.76rem;color:var(--ink-muted);font-weight:600;">Min: 30 m • Maks: 99 m</span>
+          </h3>
+          <p class="card-subtitle">70 m kalibrasyon referanslı 0–24 km arası rakım değerleri</p>
+          <div class="chart-wrap" id="elevationChart"></div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">
+            <span>Atmosferik Basınç Profili (hPa)</span>
+            <span style="font-size:0.76rem;color:var(--ink-muted);font-weight:600;">Min: 996 • Maks: 1016 hPa</span>
+          </h3>
+          <p class="card-subtitle">Günler ilerledikçe bulutlu havadan açık havaya geçiş basınç artışıyla orantılı</p>
+          <div class="chart-wrap" id="pressureChart"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KATILIMCI FİLTRE ÇUBUĞU -->
+    <div class="filter-bar" id="participantFilterBar">
+      <span class="filter-label">Katılımcı Filtresi:</span>
+      <!-- JS populates chips -->
+    </div>
+
+    <!-- GÜNLÜK ETAPLAR -->
+    <div id="daysContainer"></div>
+
+    <!-- TÜM HARİTA PAFTALARI -->
+    <section id="haritalar">
+      <div class="section-header">
+        <div>
+          <h2>Çiftlikköy Uydu Haritası</h2>
+          <p>Kilometre aralıkları belirlenmiş rota haritaları. Büyütmek için tıklayın.</p>
+        </div>
+      </div>
+      <div class="filter-bar" id="mapFilterBar">
+        <span class="filter-label">Gün Filtresi:</span>
+        <button type="button" class="chip active" data-map-day="all">Tüm Haritalar</button>
+        <button type="button" class="chip" data-map-day="1">1. Gün (1.1 – 1.5)</button>
+        <button type="button" class="chip" data-map-day="2">2. Gün (2.1 – 2.6)</button>
+        <button type="button" class="chip" data-map-day="3">3. Gün (3.1 – 3.6)</button>
+      </div>
+      <div class="maps-grid" id="mapsGrid"></div>
+    </section>
+
+    <!-- ÖZET TABLO -->
+    <section id="ozet-tablo">
+      <div class="section-header">
+        <div>
+          <h2>Kamp Özet Tablosu</h2>
+          <p>Tüm günlerin 0–2, 2–4, 4–6 ve 6–8 km sorumluluk ve ölçüm dağılımı.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Gün</th>
+              <th>Km Aralığı</th>
+              <th>Toplam Km</th>
+              <th>Sorumlu Kişi</th>
+              <th>Haritalar</th>
+              <th>Rakım</th>
+              <th>Basınç</th>
+              <th>Fotoğraf</th>
+            </tr>
+          </thead>
+          <tbody id="summaryTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    Uluslararası Gençlik Ödülü — Gümüş Kategori • Çatalca, Çiftlikköy Amaçlı Aktivite Raporu • 2 Gece 3 Gün • Toplam 24 km
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Fotoğraf görüntüleyici">
+    <button type="button" class="lightbox-close" id="lbClose" aria-label="Kapat">×</button>
+    <button type="button" class="lightbox-prev" id="lbPrev" aria-label="Önceki">‹</button>
+    <button type="button" class="lightbox-next" id="lbNext" aria-label="Sonraki">›</button>
+    <div class="lightbox-inner">
+      <img id="lbImg" src="" alt="">
+      <div class="lightbox-caption" id="lbCaption"></div>
+    </div>
+  </div>
+
+  <!-- CHART TOOLTIP -->
+  <div class="chart-tooltip" id="chartTooltip"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
